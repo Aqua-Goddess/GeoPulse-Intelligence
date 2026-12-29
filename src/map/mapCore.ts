@@ -73,14 +73,14 @@ export function addCrashLayers(map: MLMap, data: GeoJSON.FeatureCollection, mode
     paint: { "circle-color": "#2a2e25", "circle-stroke-color": "#5b604f", "circle-stroke-width": 1, "circle-opacity": 0.92,
       "circle-radius": ["step", ["get", "total"], 13, 25, 17, 100, 22, 300, 28] } });
   map.addLayer({ id: "gp-cluster-count", type: "symbol", source: "gp-crashes", filter: ["has", "point_count"],
-    layout: { "text-field": ["to-string", ["get", "total"]], "text-font": FONT, "text-size": 11.5, "text-allow-overlap": true }, paint: { "text-color": "#ecebe6" } });
+    layout: { "text-field": ["to-string", ["get", "total"]], "text-font": FONT, "text-size": 11.5, "text-allow-overlap": true }, paint: { "text-color": "#d0cec5" } });
   // junctions: ring = "placed at junction by CBS"; ring colour/width = worst recorded severity; size = count
   map.addLayer({ id: "gp-junctions", type: "circle", source: "gp-crashes", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "junction"]],
     paint: { "circle-color": "rgba(11,12,10,0.55)", "circle-radius": ["interpolate", ["linear"], ["sqrt", ["get", "count"]], 1, 6, 6, 16],
       "circle-stroke-color": ["match", ["get", "sev"], 1, SEV_HEX[1], 2, SEV_HEX[2], SEV_HEX[3]],
       "circle-stroke-width": ["case", ["boolean", ["feature-state", "hover"], false], 3.2, ["match", ["get", "sev"], 1, 2.6, 2, 2, 1.4]] } });
   map.addLayer({ id: "gp-junction-count", type: "symbol", source: "gp-crashes", minzoom: 15, filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "junction"], [">", ["get", "count"], 1]],
-    layout: { "text-field": ["to-string", ["get", "count"]], "text-font": FONT, "text-size": 10.5, "text-allow-overlap": true }, paint: { "text-color": "#ecebe6" } });
+    layout: { "text-field": ["to-string", ["get", "count"]], "text-font": FONT, "text-size": 10.5, "text-allow-overlap": true }, paint: { "text-color": "#d0cec5" } });
   // exact non-junction crashes: filled dot; size and colour = severity
   map.addLayer({ id: "gp-points", type: "circle", source: "gp-crashes", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "kind"], "crash"]],
     layout: { "circle-sort-key": ["-", 4, ["get", "sev"]] },

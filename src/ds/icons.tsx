@@ -37,7 +37,7 @@ export function Logo() {
   // GeoPulse mark: a location ring with an ochre pulse
   return (
     <svg width="30" height="30" viewBox="0 0 32 32" role="img" aria-label="GeoPulse">
-      <circle cx="16" cy="16" r="10.5" fill="none" stroke="#ecebe6" strokeWidth="1.6" />
+      <circle cx="16" cy="16" r="10.5" fill="none" stroke="#d0cec5" strokeWidth="1.6" />
       <path d="M5 16h6l2.5-5 4 10 2.5-5h7" fill="none" stroke="#c2812f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );

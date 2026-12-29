@@ -75,7 +75,7 @@ export default function NavigateApp({ crashes, meta, route }: { crashes: Crash[]
       map.addSource("gp-route", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({ id: "gp-route", type: "line", source: "gp-route", paint: { "line-color": "#c2812f", "line-width": 5, "line-opacity": 0.9 }, layout: { "line-cap": "round", "line-join": "round" } }, "gp-junctions");
       map.addSource("gp-pins", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-      map.addLayer({ id: "gp-pins", type: "circle", source: "gp-pins", paint: { "circle-radius": 7, "circle-color": ["match", ["get", "role"], "me", "#ecebe6", "#c2812f"], "circle-stroke-color": "#0b0c0a", "circle-stroke-width": 2 } });
+      map.addLayer({ id: "gp-pins", type: "circle", source: "gp-pins", paint: { "circle-radius": 7, "circle-color": ["match", ["get", "role"], "me", "#d0cec5", "#c2812f"], "circle-stroke-color": "#0b0c0a", "circle-stroke-width": 2 } });
       map.addSource("gp-route-passed", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({ id: "gp-route-passed", type: "line", source: "gp-route-passed", paint: { "line-color": "#8d8b80", "line-width": 5 }, layout: { "line-cap": "round" } }, "gp-junctions");
       // Reported incidents: ochre "!" markers, visually separate from the blue historical severity ramp
@@ -86,15 +86,15 @@ export default function NavigateApp({ crashes, meta, route }: { crashes: Crash[]
         "circle-stroke-color": ["match", ["get", "cls"], "verified", "#0b0c0a", "rejected", "#8d8b80", "resolved", "#b9b7ac", "#c2812f"],
         "circle-stroke-width": ["match", ["get", "cls"], "pending", 3, 2], "circle-opacity": ["case", ["get", "faded"], 0.6, 1], "circle-stroke-opacity": ["case", ["get", "faded"], 0.6, 1] } });
       map.addLayer({ id: "gp-incidents-glyph", type: "symbol", source: "gp-incidents", layout: { "text-field": ["case", ["get", "test"], "T", ["==", ["get", "cls"], "resolved"], "✓", "!"], "text-font": ["Noto Sans Bold"], "text-size": ["case", ["get", "faded"], 10, 14], "text-allow-overlap": true },
-        paint: { "text-color": ["match", ["get", "cls"], "verified", "#0b0c0a", "rejected", "#8d8b80", "#ecebe6"] } });
+        paint: { "text-color": ["match", ["get", "cls"], "verified", "#0b0c0a", "rejected", "#8d8b80", "#d0cec5"] } });
       // Civic issues: shown only on the Civic tab, ringed by resolution so open and resolved read apart
       map.addSource("gp-civic", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({ id: "gp-civic", type: "circle", source: "gp-civic", layout: { visibility: "none" }, paint: {
         "circle-radius": ["case", ["get", "sel"], 13, 10], "circle-color": ["case", ["get", "resolved"], "#474c3f", "#0b0c0a"],
         "circle-stroke-color": ["case", ["get", "resolved"], "#8fc49a", ["get", "disputed"], "#e8957d", "#c2812f"], "circle-stroke-width": ["case", ["get", "sel"], 4, 2.5] } });
-      map.addLayer({ id: "gp-civic-glyph", type: "symbol", source: "gp-civic", layout: { visibility: "none", "text-field": ["case", ["get", "test"], "T", ["get", "resolved"], "✓", "!"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true }, paint: { "text-color": "#ecebe6" } });
+      map.addLayer({ id: "gp-civic-glyph", type: "symbol", source: "gp-civic", layout: { visibility: "none", "text-field": ["case", ["get", "test"], "T", ["get", "resolved"], "✓", "!"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true }, paint: { "text-color": "#d0cec5" } });
       map.addSource("gp-me", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-      map.addLayer({ id: "gp-me", type: "circle", source: "gp-me", paint: { "circle-radius": 8, "circle-color": "#ecebe6", "circle-stroke-color": "#2370cd", "circle-stroke-width": 3 } });
+      map.addLayer({ id: "gp-me", type: "circle", source: "gp-me", paint: { "circle-radius": 8, "circle-color": "#d0cec5", "circle-stroke-color": "#2370cd", "circle-stroke-width": 3 } });
       setReady(true);
       map.on("click", (e) => {
         if (journeyPicking.current) return; // the journey planner is placing points

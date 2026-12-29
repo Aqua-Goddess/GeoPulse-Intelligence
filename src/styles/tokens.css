@@ -11,9 +11,9 @@
   --line: #2f332a;          /* brand olive as hairlines */
   --line-strong: #474c3f;
   /* text */
-  --text-1: #ecebe6;        /* primary */
-  --text-2: #d2d0c6;        /* secondary (lifted for readability) */
-  --text-3: #aeaca1;        /* tertiary: labels, captions */
+  --text-1: #d0cec5;        /* primary (softened from #ecebe6 to reduce glare) */
+  --text-2: #b4b2a8;        /* secondary */
+  --text-3: #9a988d;        /* tertiary: labels, captions (5.9:1 on inputs) */
   /* brand */
   --ochre: #c2812f;         /* accent: selection, focus, active nav — never data */
   --ochre-soft: rgba(194, 129, 47, 0.16);
