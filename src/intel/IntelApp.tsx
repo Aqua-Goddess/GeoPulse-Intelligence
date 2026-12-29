@@ -40,7 +40,7 @@ export default function IntelApp({ crashes, meta, route }: { crashes: Crash[]; m
             </a>
           ))}
           <div className="spacer" />
-          <a className="navbtn" href="#/navigate/map" aria-label="Open GeoPulse Navigate"><Icon.phone size={20} /><span className="tip">Open GeoPulse Navigate</span></a>
+          {import.meta.env.VITE_INTEL_ONLY !== "1" && <a className="navbtn" href="#/navigate/map" aria-label="Open GeoPulse Navigate"><Icon.phone size={20} /><span className="tip">Open GeoPulse Navigate</span></a>}
         </nav>
         <main className="main" id="main"><ErrorBoundary key={screen}>
           {screen === "map" ? <SafetyMap /> : (

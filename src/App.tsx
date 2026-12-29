@@ -11,6 +11,8 @@ const CommandApp = lazy(() => import("./command/CommandApp"));
 // Mobile build (VITE_MOBILE=1): the public app only; Intelligence and Command are not reachable from it.
 const MOBILE = import.meta.env.VITE_MOBILE === "1";
 if (MOBILE) document.documentElement.classList.add("mobile");
+// Intelligence-only build (VITE_INTEL_ONLY=1): every link opens GeoPulse Intelligence.
+const INTEL_ONLY = import.meta.env.VITE_INTEL_ONLY === "1";
 const parse = () => { const [, app = "", ...rest] = location.hash.replace(/^#/, "").split("/"); return { app, rest }; };
 
 export default function App() {
@@ -21,7 +23,8 @@ export default function App() {
   if (data.status === "error") return <div className="page"><StateMessage kind="error">{data.message} Reload to try again.</StateMessage></div>;
   return (
     <Suspense fallback={<div className="page"><StateMessage kind="loading" /></div>}>
-      {MOBILE ? <NavigateApp crashes={data.crashes} meta={data.meta} route={h.app === "navigate" ? h.rest : ["journey"]} />
+      {INTEL_ONLY ? <IntelApp crashes={data.crashes} meta={data.meta} route={h.app === "intel" ? h.rest : []} />
+        : MOBILE ? <NavigateApp crashes={data.crashes} meta={data.meta} route={h.app === "navigate" ? h.rest : ["journey"]} />
         : h.app === "intel" ? <IntelApp crashes={data.crashes} meta={data.meta} route={h.rest} />
         : h.app === "navigate" ? <NavigateApp crashes={data.crashes} meta={data.meta} route={h.rest} />
         : h.app === "command" ? <CommandApp crashes={data.crashes} />
