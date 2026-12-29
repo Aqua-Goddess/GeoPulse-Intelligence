@@ -1,0 +1,26 @@
+{
+ "built": "2026-12-28",
+ "exact": 4170,
+ "approximate": 777,
+ "total": 4947,
+ "files": [
+  {
+   "base": "geopulse-tel-aviv-fatal-severe-1-of-1",
+   "title": "GeoPulse \u00b7 Tel Aviv-Yafo \u00b7 Fatal and severe injury crashes 2020-2024 \u00b7 part 1 of 1",
+   "rows": 827,
+   "severity": "Fatal and severe"
+  },
+  {
+   "base": "geopulse-tel-aviv-light-1-of-2",
+   "title": "GeoPulse \u00b7 Tel Aviv-Yafo \u00b7 Light injury crashes 2020-2024 \u00b7 part 1 of 2",
+   "rows": 1900,
+   "severity": "Light"
+  },
+  {
+   "base": "geopulse-tel-aviv-light-2-of-2",
+   "title": "GeoPulse \u00b7 Tel Aviv-Yafo \u00b7 Light injury crashes 2020-2024 \u00b7 part 2 of 2",
+   "rows": 1443,
+   "severity": "Light"
+  }
+ ]
+}

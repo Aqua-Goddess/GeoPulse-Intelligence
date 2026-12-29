@@ -1,0 +1,209 @@
+{
+ "dataVersion": "v1",
+ "built": "2026-12-28",
+ "city": "Tel Aviv-Yafo",
+ "cityCode": "5000",
+ "years": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "source": {
+  "name": "Road accidents with casualties 2020–2024, public-use file",
+  "publisher": "Central Bureau of Statistics (CBS)",
+  "dataset": "https://data.gov.il/dataset/2023-puf",
+  "fetched": "2026-12-28",
+  "files": {
+   "2020": {
+    "file": "data_2020.csv",
+    "sha256": "8d6efd071f46f750e23bcd15824c1555035ea28f340fd6b060bbbec0e9c2285c",
+    "resource_id": "70a93f04-2ffe-4b02-a062-a818600a5b67"
+   },
+   "2021": {
+    "file": "data_2021.csv",
+    "sha256": "91d1ed87702c45506279765b4658f5fb22cbe78b3cae2b2c28c8d1747e5cb4fe",
+    "resource_id": "6957e7c2-6d68-4332-bbc8-2ee8d5ba6bd6"
+   },
+   "2022": {
+    "file": "data_2022.csv",
+    "sha256": "d65465253209200b37bdb26c793e060327c59d5286bafc7f71e6ed5810af2211",
+    "resource_id": "ede3f02a-f9aa-4a6f-9eca-4c11a06f0043"
+   },
+   "2023": {
+    "file": "data_2023.csv",
+    "sha256": "996b93186d6017d2f5bc8f87d14a0d24255a03c89e1abebe3658c3597e18d749",
+    "resource_id": "ae0f1679-139f-4e69-a869-a60d5d76518b"
+   },
+   "2024": {
+    "file": "data_2024.csv",
+    "sha256": "085f709fdd7ad9da7185100f90f8f47680c2ab3ad986ee8650e629b52086d06f",
+    "resource_id": "05d14adb-fe54-49f7-b7ce-f30348e2d959"
+   }
+  }
+ },
+ "totals": {
+  "crashes": 4947,
+  "bySeverity": {
+   "Fatal": 82,
+   "Severe": 960,
+   "Light": 3905
+  },
+  "byQuality": {
+   "Exact": 4170,
+   "Settlement centre": 20,
+   "Road centre": 757
+  }
+ },
+ "junctions": {
+  "withExactPoints": 868,
+  "withMoreThanOneCoordinate": 0
+ },
+ "reconciliation": {
+  "2020": {
+   "calculated": {
+    "crashes": 10836,
+    "fatal": 286
+   },
+   "published": {},
+   "status": "not yet reconciled"
+  },
+  "2021": {
+   "calculated": {
+    "crashes": 11554,
+    "fatal": 336
+   },
+   "published": {},
+   "status": "not yet reconciled"
+  },
+  "2022": {
+   "calculated": {
+    "crashes": 10404,
+    "fatal": 319
+   },
+   "published": {},
+   "status": "not yet reconciled"
+  },
+  "2023": {
+   "calculated": {
+    "crashes": 8832,
+    "fatal": 338
+   },
+   "published": {
+    "fatal": 338
+   },
+   "status": "partly reconciled (fatal crashes only)"
+  },
+  "2024": {
+   "calculated": {
+    "crashes": 8315,
+    "fatal": 405
+   },
+   "published": {
+    "crashes": 8315,
+    "fatal": 405
+   },
+   "status": "reconciled"
+  }
+ },
+ "labels": {
+  "severity": {
+   "1": "Fatal",
+   "2": "Severe",
+   "3": "Light"
+  },
+  "type": {
+   "1": "Pedestrian hit",
+   "2": "Front-to-side collision",
+   "3": "Front-to-rear collision",
+   "4": "Side-to-side collision",
+   "5": "Head-on collision",
+   "6": "Collision with vehicle stopped (not parked)",
+   "7": "Collision with parked vehicle",
+   "8": "Collision with fixed object",
+   "9": "Ran off road or onto pavement",
+   "10": "Rollover",
+   "11": "Skid",
+   "12": "Passenger injured inside vehicle",
+   "13": "Fall from moving vehicle",
+   "14": "Fire",
+   "15": "Other",
+   "17": "Rear-to-front collision",
+   "18": "Rear-to-side collision",
+   "19": "Collision with animal",
+   "20": "Hit by vehicle load"
+  },
+  "road": {
+   "1": "Urban, at junction",
+   "2": "Urban, not at junction",
+   "3": "Non-urban, at junction",
+   "4": "Non-urban, not at junction"
+  },
+  "daynight": {
+   "1": "Day",
+   "5": "Night"
+  },
+  "dow": {
+   "1": "Sun",
+   "2": "Mon",
+   "3": "Tue",
+   "4": "Wed",
+   "5": "Thu",
+   "6": "Fri",
+   "7": "Sat"
+  },
+  "lighting": {
+   "1": "Normal daylight",
+   "2": "Limited visibility (weather)",
+   "3": "Night, lighting on",
+   "4": "Lighting faulty or off",
+   "5": "Night, no lighting",
+   "6": "Night, unknown",
+   "7": "Night, lit, limited visibility",
+   "8": "Night, faulty lighting, limited visibility",
+   "9": "Night, unlit, limited visibility",
+   "10": "Twilight"
+  },
+  "weather": {
+   "1": "Clear",
+   "2": "Rain",
+   "3": "Heatwave",
+   "4": "Fog",
+   "5": "Other",
+   "9": "Unknown"
+  },
+  "surface": {
+   "1": "Dry",
+   "2": "Wet",
+   "3": "Fuel on road",
+   "4": "Mud",
+   "5": "Sand or gravel",
+   "6": "Other",
+   "9": "Unknown"
+  },
+  "speed": {
+   "0": "Unknown",
+   "1": "Up to 50 km/h",
+   "2": "60 km/h",
+   "3": "70 km/h",
+   "4": "80 km/h",
+   "5": "90 km/h",
+   "6": "100 km/h",
+   "7": "110 km/h"
+  },
+  "quality": {
+   "1": "Exact",
+   "2": "Settlement centre",
+   "3": "Road centre",
+   "4": "Kilometre centre",
+   "9": "Not geocoded"
+  }
+ },
+ "notes": {
+  "lightInjuryDecline": "Recorded light-injury crashes in Tel Aviv-Yafo fell from 1,124 (2021) to 384 (2024) while fatal and severe crashes did not. The cause is not known.",
+  "timeField": "The CBS time field is not used: its coding is not documented.",
+  "streets": "Street codes identify whole streets, not road segments; street names are not in the CBS file.",
+  "junctionPoints": "Crashes with a junction code are placed by CBS on the junction coordinate, not the exact crash position."
+ }
+}
